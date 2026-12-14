@@ -25,8 +25,8 @@ urlpatterns = [
     path("soko-mgmt/", admin.site.urls),
     path("api/health/", health, name="health"),
     path("api/auth/", include("accounts.urls")),  # JWT auth (Phase 2)
+    path("api/", include("listings.urls")),  # listings / categories / images (Phase 3)
     # Feature endpoints added per phase:
-    # path("api/", include("listings.urls")),
     # path("api/", include("orders.urls")),
     # path("api/", include("messaging.urls")),
     # path("api/", include("moderation.urls")),
