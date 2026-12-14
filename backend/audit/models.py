@@ -88,6 +88,11 @@ class AuditLog(models.Model):
         ACCOUNT_UNSUSPENDED = "account_unsuspended", "Account unsuspended"
         BADGE_APPROVED = "badge_approved", "Business badge approved"
         BADGE_REJECTED = "badge_rejected", "Business badge rejected"
+        # Listing events (Phase 3 – T1/T12/SR-12)
+        LISTING_CREATED = "listing_created", "Listing created"
+        LISTING_UPDATED = "listing_updated", "Listing updated"
+        LISTING_DELETED = "listing_deleted", "Listing deleted"
+        LISTING_HIDDEN = "listing_hidden", "Listing hidden by moderator"
 
     objects = AuditLogManager()
 
