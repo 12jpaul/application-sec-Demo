@@ -64,3 +64,11 @@ ALLOWED_HOSTS = ["testserver", "localhost"]
 # MIGRATION_MODULES = {app: None for app in INSTALLED_APPS}
 
 EMAIL_BACKEND = "django.core.mail.backends.locmem.EmailBackend"
+
+# ---------------------------------------------------------------------------
+# Media storage – isolated temp directory per test session (T10/T11/SR-07)
+# Keeps uploaded test images out of the real MEDIA_ROOT; OS cleans up on reboot.
+# ---------------------------------------------------------------------------
+import tempfile  # noqa: E402
+
+MEDIA_ROOT = tempfile.mkdtemp(prefix="sokolink_test_media_")

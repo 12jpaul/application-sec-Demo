@@ -169,6 +169,10 @@ REST_FRAMEWORK = {
         "otp_phone": "3/hour",  # per normalised phone – prevents SMS pumping
         "otp_ip": "20/hour",  # per IP – catches multi-number SMS pumping
         "login": "10/15min",  # per IP – T2 brute-force protection
+        # Listing creation – new seller spam prevention (T1/SR-11)
+        "listing_create": "5/day",  # per authenticated user
+        # Search throttle – prevents bulk-scraping (T7/SR-11)
+        "search": "60/min",  # per IP
     },
     # NUM_PROXIES: 0 = trust no X-Forwarded-For (dev/test); 1 in prod behind Nginx.
     # Prevents IP throttle bypass via spoofed X-Forwarded-For header (T13/SR-11).

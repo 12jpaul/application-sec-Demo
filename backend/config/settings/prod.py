@@ -5,6 +5,7 @@ Deployed behind Nginx (see docs/deployment-checklist.md).
 """
 
 import environ
+from django.core.exceptions import ImproperlyConfigured
 
 from .base import *  # noqa: F401, F403
 
@@ -97,6 +98,22 @@ EMAIL_PORT = env.int("EMAIL_PORT", default=587)
 EMAIL_HOST_USER = env("EMAIL_HOST_USER")
 EMAIL_HOST_PASSWORD = env("EMAIL_HOST_PASSWORD")
 EMAIL_USE_TLS = True
+
+# ---------------------------------------------------------------------------
+# NUM_PROXIES – must be explicitly set in production (T13/SR-11).
+# Without this, all IP-based throttles (OtpIpThrottle, LoginThrottle,
+# ListingCreateThrottle) see every request as 127.0.0.1 and throttle all
+# users together.  Set NUM_PROXIES=1 in .env for a single Nginx layer.
+# env.int() with no default raises ImproperlyConfigured if the var is absent.
+# ---------------------------------------------------------------------------
+_num_proxies = env.int("NUM_PROXIES")  # required in prod; no default (T13/SR-11)
+if _num_proxies < 1:
+    raise ImproperlyConfigured(
+        "NUM_PROXIES must be ≥ 1 in production (behind Nginx). "
+        "Set NUM_PROXIES=1 in .env. "
+        "Without this, IP-based throttles see only 127.0.0.1 (T13/SR-11)."
+    )
+REST_FRAMEWORK["NUM_PROXIES"] = _num_proxies  # noqa: F405  # Mitigates T13/SR-11
 
 # ---------------------------------------------------------------------------
 # Logging – errors go to console (captured by systemd/Docker); security events
